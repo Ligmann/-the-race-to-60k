@@ -1,0 +1,28 @@
+# MultiViews (włączone na OVH) samo mapuje /api/... na api.php i omija reguły poniżej
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+AddType application/manifest+json .webmanifest
+AddType audio/mp4 .m4a
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Wymuszenie HTTPS — odkomentuj 2 linie poniżej PO włączeniu certyfikatu SSL w panelu OVH
+  # RewriteCond %{SERVER_PORT} 80
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Te same adresy co w wersji Python (app.py)
+  RewriteRule ^api/state$ api.php?a=state [L,QSA]
+  RewriteRule ^api/wplata$ api.php?a=add [L,QSA]
+  RewriteRule ^api/wplata/([0-9]+)$ api.php?a=item&id=$1 [L,QSA]
+  RewriteRule ^api/push/(key|subscribe|unsubscribe)$ api.php?a=push_$1 [L,QSA]
+  RewriteRule ^login$ login.php [L,QSA]
+  RewriteRule ^logout$ logout.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

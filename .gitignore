@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.db
+auth.json
+.idea/
+ovh/app/config.php
+dist-ovh/
+.DS_Store
+*.pem
